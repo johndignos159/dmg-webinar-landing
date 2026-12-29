@@ -43,6 +43,9 @@ import {
   PRIVATE_PRICE,
   PRIVATE_CHECKOUT_URL,
   TRAINING_TIMESTAMP,
+  GROUP_PAUSED,
+  RECORDED_PRICE,
+  RECORDED_CHECKOUT_URL,
   REFUND_POLICY_ES,
 } from '@/lib/training-config.mjs';
 
@@ -57,7 +60,9 @@ type Objection = { q: string; a: string };
 
 const TITLE = 'Entrenamiento de Despacho en Español | DMG Agency Core';
 // DAY_2_DISPLAY lleva el año ("domingo, 13 de diciembre de 2026"), así el texto sigue bien si una clase cae en otro año.
-const DESCRIPTION = `Entrenamiento en vivo de 2 días para aprender despacho de camiones desde cero. ${DAY_1_SHORT} y ${DAY_2_DISPLAY}. $${PRICE} USD.`;
+const DESCRIPTION = GROUP_PAUSED
+  ? `Aprende despacho de camiones desde cero: entrenamiento uno a uno con Cora ($${PRIVATE_PRICE}) o curso grabado ($${RECORDED_PRICE}). Sin camión, sin CDL y sin experiencia.`
+  : `Entrenamiento en vivo de 2 días para aprender despacho de camiones desde cero. ${DAY_1_SHORT} y ${DAY_2_DISPLAY}. $${PRICE} USD.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://entrenamiento.dmgagencycore.com'),
@@ -87,6 +92,14 @@ const PROMO_VIDEO =
 
 const CTA_CLASS =
   'btn-glow w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap bg-brand-red hover:bg-brand-red-hover text-white font-bold py-4 px-6 sm:px-10 rounded-full max-[359px]:text-sm text-base sm:text-lg';
+
+// Se muestra con GROUP_PAUSED. Datos de la tarjeta del curso en la tienda.
+const RECORDED_INCLUDED = [
+  '2 lecciones en video, alrededor de 1 hora y 15 minutos en total',
+  'Subtítulos en español en cada video',
+  'Míralo en tu teléfono o computadora',
+  '60 días de acceso',
+];
 
 const INCLUDED = [
   'Dos días completos de entrenamiento en vivo',
@@ -202,7 +215,10 @@ export default function TrainingPage() {
     <div className="min-h-screen bg-white">
       {/* HERO — dusk landscape treatment, see .hero-dusk in globals.css */}
       <section className="hero-dusk relative text-white overflow-hidden">
-        <SiteHeader ctaLabel="Reservar mi lugar" ctaHref="/entrenamiento#registro" />
+        <SiteHeader
+          ctaLabel={GROUP_PAUSED ? 'Ver mis opciones' : 'Reservar mi lugar'}
+          ctaHref={GROUP_PAUSED ? '/entrenamiento#opciones' : '/entrenamiento#registro'}
+        />
 
         <div className="absolute inset-0 z-0">
           <div className="hero-dusk-sky" />
@@ -221,7 +237,7 @@ export default function TrainingPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32 lg:pt-44 lg:pb-40 flex flex-col items-center text-center">
           <div className="inline-block bg-brand-red/10 border border-brand-red text-brand-red px-4 py-1.5 rounded-full text-sm font-bold tracking-wider mb-6">
-            EN VIVO · 2 DÍAS · EN ESPAÑOL
+            {GROUP_PAUSED ? 'UNO A UNO · CURSO GRABADO · EN ESPAÑOL' : 'EN VIVO · 2 DÍAS · EN ESPAÑOL'}
           </div>
 
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight max-w-4xl leading-tight mb-6">
@@ -234,33 +250,43 @@ export default function TrainingPage() {
           </p>
 
           <p className="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed">
-            Dos días en vivo para aprender cómo encontrar cargas, negociar tarifas,
-            cobrar a tiempo y construir tu propia cartera de clientes.
+            {GROUP_PAUSED
+              ? 'Aprende cómo encontrar cargas, negociar tarifas, cobrar a tiempo y construir tu propia cartera de clientes.'
+              : 'Dos días en vivo para aprender cómo encontrar cargas, negociar tarifas, cobrar a tiempo y construir tu propia cartera de clientes.'}
           </p>
 
           {/* Video promocional de Cora (aprobado el 11 de nov. de 2026). Archivos
               y script de edición: docs/cora-resources/promo-videos-2026-11/. */}
-          <PromoVideo
-            src={PROMO_VIDEO}
-            poster="/images/promo-es-poster.jpg"
-            label="Cora Matzek explica la capacitación de despacho de 2 días"
-            cta="Mira el video de 1 min"
-            language="es"
-          />
+          {!GROUP_PAUSED && (
+            <>
+              <PromoVideo
+                src={PROMO_VIDEO}
+                poster="/images/promo-es-poster.jpg"
+                label="Cora Matzek explica la capacitación de despacho de 2 días"
+                cta="Mira el video de 1 min"
+                language="es"
+              />
 
-          <CountdownTimer
-            target={TRAINING_TIMESTAMP}
-            label="El entrenamiento empieza en"
-            units={UNITS_ES}
-            liveText="El entrenamiento está en vivo ahora"
-          />
+              <CountdownTimer
+                target={TRAINING_TIMESTAMP}
+                label="El entrenamiento empieza en"
+                units={UNITS_ES}
+                liveText="El entrenamiento está en vivo ahora"
+              />
+            </>
+          )}
 
-          <a href="#registro" className={CTA_CLASS}>
-            RESERVAR MI LUGAR — ${PRICE}
+          <a
+            href={GROUP_PAUSED ? '#opciones' : '#registro'}
+            className={CTA_CLASS}
+          >
+            {GROUP_PAUSED ? 'VER MIS OPCIONES' : `RESERVAR MI LUGAR — $${PRICE}`}
             <ArrowRight className="ml-2 w-5 h-5" />
           </a>
           <p className="mt-4 text-sm text-gray-400 font-medium">
-            {DAY_1_SHORT} y {DAY_2_SHORT} · cupo limitado
+            {GROUP_PAUSED
+              ? 'Las clases en grupo están en pausa por ahora. El uno a uno y el curso grabado están abiertos.'
+              : `${DAY_1_SHORT} y ${DAY_2_SHORT} · cupo limitado`}
           </p>
           <p className="mt-2 text-sm text-gray-400 font-medium">
             ¿Prefieres uno a uno?{' '}
@@ -362,15 +388,15 @@ export default function TrainingPage() {
             <Reveal index={0}>
               <Day
                 day={DAY_1 as DayContent}
-                label={`Día 1 · ${DAY_1_SHORT}`}
-                time={DAY_1_TIME}
+                label={GROUP_PAUSED ? 'Parte 1' : `Día 1 · ${DAY_1_SHORT}`}
+                time={GROUP_PAUSED ? '' : DAY_1_TIME}
               />
             </Reveal>
             <Reveal index={1}>
               <Day
                 day={DAY_2 as DayContent}
-                label={`Día 2 · ${DAY_2_SHORT}`}
-                time={DAY_2_TIME}
+                label={GROUP_PAUSED ? 'Parte 2' : `Día 2 · ${DAY_2_SHORT}`}
+                time={GROUP_PAUSED ? '' : DAY_2_TIME}
               />
             </Reveal>
           </div>
@@ -458,7 +484,11 @@ export default function TrainingPage() {
       <CertificateSection
         kicker="Certificado de finalización"
         heading="Termina con un certificado a tu nombre"
-        body="Al terminar el entrenamiento te enviamos por correo un certificado de finalización con tu nombre. Viene con la clase en grupo y con el uno a uno."
+        body={
+          GROUP_PAUSED
+            ? 'Al terminar el entrenamiento te enviamos por correo un certificado de finalización con tu nombre. Viene con el entrenamiento uno a uno.'
+            : 'Al terminar el entrenamiento te enviamos por correo un certificado de finalización con tu nombre. Viene con la clase en grupo y con el uno a uno.'
+        }
         points={[
           'Firmado por Cora Matzek, CEO de DMG Agency Core',
           'Con tu nombre y la fecha en que terminaste',
@@ -481,21 +511,23 @@ export default function TrainingPage() {
           </h2>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-y-0">
-            <PriceCard
-              title="Clase en grupo"
-              subtitle="Clase en vivo de 2 días por Zoom"
-              price={PRICE}
-              priceNote="USD · pago único"
-              items={INCLUDED}
-            >
-              <a href="#registro" className={CTA_CLASS}>
-                RESERVAR MI LUGAR
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </a>
-              <p className="text-sm text-gray-400 mt-4 leading-relaxed">
-                {DAY_1_SHORT} y {DAY_2_SHORT} · cupo limitado
-              </p>
-            </PriceCard>
+            {!GROUP_PAUSED && (
+              <PriceCard
+                title="Clase en grupo"
+                subtitle="Clase en vivo de 2 días por Zoom"
+                price={PRICE}
+                priceNote="USD · pago único"
+                items={INCLUDED}
+              >
+                <a href="#registro" className={CTA_CLASS}>
+                  RESERVAR MI LUGAR
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </a>
+                <p className="text-sm text-gray-400 mt-4 leading-relaxed">
+                  {DAY_1_SHORT} y {DAY_2_SHORT} · cupo limitado
+                </p>
+              </PriceCard>
+            )}
 
             <PriceCard
               title="Uno a uno con Cora"
@@ -518,6 +550,29 @@ export default function TrainingPage() {
                 las dos sesiones.
               </p>
             </PriceCard>
+
+            {GROUP_PAUSED && (
+              <PriceCard
+                title="Curso grabado"
+                subtitle="La clase completa de 2 días en video, a tu ritmo"
+                price={RECORDED_PRICE}
+                priceNote="USD · pago único"
+                items={RECORDED_INCLUDED}
+              >
+                <PrivateCheckoutLink
+                  href={RECORDED_CHECKOUT_URL}
+                  price={RECORDED_PRICE}
+                  name="Recorded course ES"
+                  className={CTA_CLASS}
+                >
+                  QUIERO EL CURSO GRABADO
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </PrivateCheckoutLink>
+                <p className="text-sm text-gray-400 mt-4 leading-relaxed">
+                  Tu acceso llega por correo justo después de pagar.
+                </p>
+              </PriceCard>
+            )}
           </div>
 
           <p className="text-xs text-gray-500 mt-8 leading-relaxed">
@@ -535,7 +590,28 @@ export default function TrainingPage() {
           <div className="w-24 h-1 bg-brand-red mx-auto rounded-full mb-14" />
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {[
+            {(GROUP_PAUSED ? [
+              {
+                icon: Video,
+                label: 'Uno a uno',
+                value: '2 sesiones privadas por Zoom, 4 horas en total, en los días que te convengan',
+              },
+              {
+                icon: Laptop,
+                label: 'Curso grabado',
+                value: '2 lecciones en video para ver a tu ritmo durante 60 días',
+              },
+              {
+                icon: Laptop,
+                label: 'Qué necesitas',
+                value: 'Una computadora e internet. Nada más.',
+              },
+              {
+                icon: ShieldCheck,
+                label: 'Idioma',
+                value: 'Todo es en español',
+              },
+            ] : [
               {
                 icon: Calendar,
                 label: 'Día 1',
@@ -566,7 +642,7 @@ export default function TrainingPage() {
                 label: 'Idioma',
                 value: 'Todo el entrenamiento es en español',
               },
-            ].map(({ icon: Icon, label, value }) => (
+            ]).map(({ icon: Icon, label, value }) => (
               <div
                 key={label}
                 className="flex items-start gap-4 bg-brand-gray rounded-2xl p-6"
@@ -597,7 +673,7 @@ export default function TrainingPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {(OBJECTIONS as Objection[]).map(({ q, a }, i) => (
+            {(GROUP_PAUSED ? (OBJECTIONS as Objection[]).slice(0, 3) : (OBJECTIONS as Objection[])).map(({ q, a }, i) => (
               <Reveal
                 key={q}
                 index={i}
@@ -613,7 +689,7 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      <TrainingRegistration />
+      {!GROUP_PAUSED && <TrainingRegistration />}
 
       {/* DISCLAIMER */}
       <section className="bg-white py-10 px-6 border-t border-gray-100">
