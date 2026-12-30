@@ -23,6 +23,7 @@ import TrainingEnRegistration from '@/components/training-en-registration';
 import PrivateCheckoutLink from '@/components/private-checkout-link';
 import PromoVideo from '@/components/promo-video';
 import CertificateSection from '@/components/certificate-section';
+import WhatYouGet from '@/components/what-you-get';
 import {
   DAY_1,
   DAY_2,
@@ -115,7 +116,7 @@ const INCLUDED = [
 
 // One-on-one card. Wording approved by Cora on 2026-11-11; the community line is hers (same day).
 const PRIVATE_INCLUDED = [
-  'Everything in the group class',
+  GROUP_PAUSED ? 'All the guides, tools and templates listed above' : 'Everything in the group class',
   'Your own questions answered',
   '30-day access to the class recording',
   'Invite to our private community for ongoing support',
@@ -518,6 +519,54 @@ export default function TrainingEnPage() {
         image="/images/certificate-sample-en.jpg"
         imageAlt="Sample DMG Agency Core certificate of completion for the Freight Dispatch Training, signed by Cora Matzek"
         caption="Sample certificate"
+      />
+
+      {/* WHAT YOU GET — the full list, right before the price (Cora, Dec 30, 2026). */}
+      <WhatYouGet
+        kicker="With one-on-one training"
+        heading="Everything you get"
+        body="The files arrive by email after your sessions, ready to use in your own dispatch business."
+        items={[
+          {
+            title: 'Two private Zoom sessions with Cora',
+            text: 'Four hours in total, built around your own questions.',
+          },
+          {
+            title: 'Two Quick Guides (PDF)',
+            text: 'What to remember from each session, plus referral partner scripts, a carrier packet checklist and a 30-day plan.',
+          },
+          {
+            title: 'Dispatcher Growth Toolkit (PDF)',
+            text: 'Ten pages on signing carriers, negotiating with brokers and building referral partners, with scripts and a 14-day follow-up plan.',
+          },
+          {
+            title: 'Dispatcher Tracker (Excel)',
+            text: 'Your carriers, referral partners, loads and brokers in one file. It also works in Google Sheets.',
+          },
+          {
+            title: 'Sample dispatch services agreement (Word)',
+            text: 'An example to adapt for your business. Have a licensed attorney review it before you use it with clients.',
+          },
+          {
+            title: '30 days of the class recording',
+            text: 'Go back over the full two-day class at your own pace.',
+          },
+          {
+            title: 'Private Facebook community',
+            text: 'Ask questions and stay connected with other DMG Agency Core students.',
+          },
+          {
+            title: 'Certificate of completion',
+            text: 'With your name on it, ready to download or add to LinkedIn.',
+          },
+        ]}
+        note="The recorded course includes the video lessons only."
+        covers={[
+          '/images/student-guide-day1-en.jpg',
+          '/images/student-guide-day2-en.jpg',
+          '/images/student-toolkit-en.jpg',
+        ]}
+        coversAlt="First pages of the Day 1 and Day 2 Quick Guides and the Dispatcher Growth Toolkit"
       />
 
       {/* PRICE — two ways to take the training. Group is the live class with a

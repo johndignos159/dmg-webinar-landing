@@ -22,6 +22,7 @@ import TrainingRegistration from '@/components/training-registration';
 import PrivateCheckoutLink from '@/components/private-checkout-link';
 import PromoVideo from '@/components/promo-video';
 import CertificateSection from '@/components/certificate-section';
+import WhatYouGet from '@/components/what-you-get';
 import {
   DAY_1,
   DAY_2,
@@ -114,7 +115,7 @@ const INCLUDED = [
 // Tarjeta uno a uno. Texto aprobado por Cora el 2026-11-11. La línea de la
 // grabación se agregó el 2026-11-18, cuando el curso en español quedó listo.
 const PRIVATE_INCLUDED = [
-  'Todo lo de la clase en grupo',
+  GROUP_PAUSED ? 'Todas las guías, herramientas y plantillas de la lista de arriba' : 'Todo lo de la clase en grupo',
   'Respuestas a tus propias preguntas',
   'Acceso de 30 días a la grabación de la clase',
   'Invitación a nuestra comunidad privada para apoyo continuo',
@@ -499,6 +500,54 @@ export default function TrainingPage() {
         image="/images/certificate-sample-es.jpg"
         imageAlt="Certificado de finalización de muestra de DMG Agency Core para la Capacitación de Despacho de Carga, firmado por Cora Matzek"
         caption="Certificado de muestra"
+      />
+
+      {/* TODO LO QUE RECIBES — la lista completa, justo antes del precio (Cora, 30 de dic. de 2026). */}
+      <WhatYouGet
+        kicker="Con el entrenamiento uno a uno"
+        heading="Todo lo que recibes"
+        body="Los archivos te llegan por correo después de tus sesiones, listos para usar en tu propio negocio de despacho."
+        items={[
+          {
+            title: 'Dos sesiones privadas con Cora por Zoom',
+            text: 'Cuatro horas en total, según tus propias preguntas.',
+          },
+          {
+            title: 'Dos Guías Rápidas (PDF)',
+            text: 'Lo que tienes que recordar de cada sesión, más guiones para socios de referidos, la lista del paquete del transportista y un plan de 30 días.',
+          },
+          {
+            title: 'Kit de Crecimiento del Despachador (PDF)',
+            text: 'Diez páginas para conseguir transportistas, negociar con brokers y crear socios de referidos, con guiones y un plan de seguimiento de 14 días.',
+          },
+          {
+            title: 'Tracker del Despachador (Excel)',
+            text: 'Tus transportistas, socios de referidos, cargas y brokers en un solo archivo. También funciona en Google Sheets.',
+          },
+          {
+            title: 'Acuerdo de servicios de despacho de ejemplo (Word)',
+            text: 'En español y en inglés, para adaptarlo a tu negocio. Pídele a un abogado con licencia que lo revise antes de usarlo con clientes.',
+          },
+          {
+            title: '30 días de la grabación de la clase',
+            text: 'Repasa a tu ritmo la clase completa de dos días.',
+          },
+          {
+            title: 'Comunidad privada de Facebook',
+            text: 'Haz preguntas y mantente en contacto con otros estudiantes de DMG Agency Core.',
+          },
+          {
+            title: 'Certificado de finalización',
+            text: 'Con tu nombre, listo para descargar o agregar a LinkedIn.',
+          },
+        ]}
+        note="El curso grabado incluye solo las lecciones en video."
+        covers={[
+          '/images/student-guide-day1-es.jpg',
+          '/images/student-guide-day2-es.jpg',
+          '/images/student-toolkit-es.jpg',
+        ]}
+        coversAlt="Primeras páginas de las Guías Rápidas del Día 1 y del Día 2 y del Kit de Crecimiento del Despachador"
       />
 
       {/* PRICE — dos formas de tomar el entrenamiento. La clase en grupo tiene
